@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Моє професійне зростання — блог Анни Махніцької</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffe9f3; --bg2:#fff6fa; --card:#fffafc; --pink:#ff9ecb; --hot:#ff6fa5;
+  --ink:#6b3a5b; --line:#e57fb0; --lav:#d9c2ff; --mint:#c8f2dc; --shadow:#f2b6d3;
+}
+body.lav{ --bg:#efe6ff; --bg2:#f8f3ff; --card:#fcfaff; --pink:#c9a8ff; --hot:#9d6bff; --ink:#4f3a7a; --line:#9d6bff; --lav:#ffd0e8; --shadow:#cdb8f5; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); font-family:'Pixelify Sans','Courier New',monospace; font-size:19px; line-height:1.6;
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(45deg, var(--bg2) 25%, transparent 25%, transparent 75%, var(--bg2) 75%),
+    linear-gradient(45deg, var(--bg2) 25%, transparent 25%, transparent 75%, var(--bg2) 75%);
+  background-size:40px 40px; background-position:0 0,20px 20px;
+  transition:background-color .3s;
+}
+h1,h2,h3,.px{font-family:'Press Start 2P','Courier New',monospace; font-weight:400; line-height:1.5}
+.box{
+  background:var(--card); border:4px solid var(--line); position:relative;
+  box-shadow:6px 6px 0 var(--shadow);
+  clip-path:polygon(0 8px,8px 8px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 8px),0 calc(100% - 8px));
+}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 60px;position:relative;z-index:2}
+header{text-align:center;padding:28px 18px;margin-bottom:22px;background:linear-gradient(var(--card),var(--bg2))}
+header h1{font-size:clamp(18px,4.2vw,32px);color:var(--hot);margin:10px 0;text-shadow:3px 3px 0 var(--lav)}
+header p{margin:6px 0}
+.row-sprites{display:flex;justify-content:center;gap:14px;align-items:flex-end;flex-wrap:wrap}
+.row-sprites img{image-rendering:pixelated}
+nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:22px}
+nav a, button.btn{
+  font-family:'Press Start 2P',monospace; font-size:11px; text-decoration:none; color:var(--ink); background:var(--pink);
+  border:3px solid var(--line); padding:10px 12px; box-shadow:4px 4px 0 var(--line); cursor:pointer; display:inline-block;
+}
+nav a:hover, button.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line);background:var(--lav)}
+button.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--line)}
+.layout{display:grid;grid-template-columns:1fr 280px;gap:22px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}}
+article{padding:22px 24px;margin-bottom:24px}
+article h2{font-size:clamp(13px,2.6vw,17px);color:var(--hot);margin:0 0 6px}
+.meta{font-size:15px;opacity:.8;margin-bottom:12px}
+.tag{display:inline-block;background:var(--mint);border:2px solid var(--line);padding:0 8px;margin-right:6px;font-size:14px}
+pre{background:#fff0f7;border:3px dashed var(--line);padding:12px;overflow:auto;font-size:16px;margin:12px 0;font-family:'Courier New',monospace;color:#7a2d5f}
+body.lav pre{background:#f1e9ff;color:#44307a}
+code{background:var(--lav);padding:0 5px}
+.demo{background:var(--bg2);border:3px solid var(--line);padding:14px;margin:14px 0;text-align:center}
+.demo .out{font-family:'Press Start 2P',monospace;font-size:12px;margin-top:12px;min-height:20px}
+aside .box{padding:18px;margin-bottom:22px}
+aside h3{font-size:12px;color:var(--hot);margin-top:0}
+aside ul{padding-left:20px;margin:0}
+.avatar{display:block;margin:0 auto 10px;image-rendering:pixelated}
+footer{text-align:center;padding:20px;margin-top:10px}
+.fall{position:fixed;top:-60px;z-index:1;pointer-events:none;image-rendering:pixelated;animation:fall linear forwards;opacity:.9}
+@keyframes fall{
+  0%{transform:translateY(0) translateX(0) rotate(0deg)}
+  50%{transform:translateY(55vh) translateX(30px) rotate(180deg)}
+  100%{transform:translateY(115vh) translateX(-20px) rotate(360deg)}
+}
+.bob{animation:bob 1.4s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.fall,.bob{animation:none}.fall{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="box">
+  <div class="row-sprites" id="hdr-sprites"></div>
+  <h1>✿ Моє професійне зростання ✿</h1>
+  <p class="px" style="font-size:11px">IT-блог · HTML · CSS · JavaScript</p>
+  <p>Привіт! Я <b>Анна Махніцька</b>, студентка КІ-11. Тут я записую, чого навчаюсь на шляху до професії в IT 💖</p>
+</header>
+
+<nav>
+  <a href="#post1">Пост 1</a>
+  <a href="#post2">Пост 2</a>
+  <a href="#post3">Пост 3</a>
+  <a href="#post4">Пост 4</a>
+  <button class="btn" id="themeBtn" type="button">🎨 Змінити тему</button>
+</nav>
+
+<div class="layout">
+<main>
+
+<article class="box" id="post1">
+  <h2>1. HTML — скелет кожного сайту</h2>
+  <div class="meta"><span class="tag">HTML</span><span class="tag">Основи</span> Автор: Анна Махніцька</div>
+  <p>HTML (HyperText Markup Language) — це мова розмітки. Вона не «програмує» поведінку, а описує <b>структуру</b> сторінки: де заголовок, де абзац, де картинка, а де посилання. Якщо сайт — це тіло, то HTML — його скелет.</p>
+  <p>Кожна сторінка складається з тегів. Найпростіший шаблон виглядає так:</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="uk"&gt;
+  &lt;head&gt;
+    &lt;title&gt;Моя сторінка&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Привіт, світе!&lt;/h1&gt;
+    &lt;p&gt;Це мій перший абзац.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+  <p><b>Що варто запам'ятати:</b></p>
+  <ul>
+    <li><code>&lt;head&gt;</code> — службова інформація (назва, кодування, підключення стилів);</li>
+    <li><code>&lt;body&gt;</code> — усе, що бачить користувач;</li>
+    <li>семантичні теги (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code>) допомагають і людям, і пошуковим системам розуміти сторінку.</li>
+  </ul>
+</article>
+
+<article class="box" id="post2">
+  <h2>2. CSS — макіяж і стиль для сторінки</h2>
+  <div class="meta"><span class="tag">CSS</span><span class="tag">Дизайн</span> Автор: Анна Махніцька</div>
+  <p>CSS (Cascading Style Sheets) відповідає за <b>вигляд</b>: кольори, шрифти, відступи, розташування елементів і анімації. Без нього кожен сайт виглядав би як сірий текст на білому тлі.</p>
+<pre>h1 {
+  color: hotpink;
+  font-family: monospace;
+}
+
+.card {
+  background: #fff0f7;
+  border: 4px solid #e57fb0;
+  padding: 16px;
+}</pre>
+  <p>Корисні речі, які я вже вивчила: селектори (за тегом, класом, id), блокова модель (<code>margin</code>, <code>border</code>, <code>padding</code>), <b>Flexbox</b> та <b>Grid</b> для розкладки, а також медіа-запити для адаптивності на телефонах.</p>
+  <p>Цей блог використовує CSS-змінні для кольорів. Натисни кнопку нижче — і вся палітра зміниться миттєво, бо змінюється лише кілька значень:</p>
+  <div class="demo">
+    <button class="btn" type="button" id="themeBtn2">🌸 Рожева ↔ 💜 Лавандова</button>
+  </div>
+</article>
+
+<article class="box" id="post3">
+  <h2>3. JavaScript — оживляємо сторінку</h2>
+  <div class="meta"><span class="tag">JavaScript</span><span class="tag">Інтерактив</span> Автор: Анна Махніцька</div>
+  <p>JavaScript додає сторінці <b>поведінку</b>: реакцію на кліки, перевірку форм, анімації, запити до серверів. Саме він перетворює статичну сторінку на живий застосунок.</p>
+<pre>const button = document.querySelector('#hug');
+let count = 0;
+
+button.addEventListener('click', () =&gt; {
+  count++;
+  output.textContent = 'Обіймів: ' + count;
+});</pre>
+  <p>Спробуй сама — це справжній JavaScript, що працює прямо зараз (квіточки теж падають завдяки йому 🌸):</p>
+  <div class="demo">
+    <button class="btn" type="button" id="hug">обійняти авторку</button>
+    <div class="out" id="hugOut">Обіймів: 0</div>
+  </div>
+  <p>Основи, з яких варто починати: змінні (<code>let</code>, <code>const</code>), функції, умови, цикли, масиви, об'єкти та робота з DOM.</p>
+</article>
+
+<article class="box" id="post4">
+  <h2>4. Git і GitHub — щоденник для коду</h2>
+  <div class="meta"><span class="tag">Git</span><span class="tag">Кар'єра</span> Автор: Анна Махніцька</div>
+  <p>Git — система контролю версій. Вона запам'ятовує кожну зміну в проєкті, тому можна безпечно експериментувати й будь-коли повернутися назад. GitHub — сервіс, де цей код зберігають онлайн і працюють над ним разом з іншими.</p>
+<pre>git init
+git add .
+git commit -m "Мій перший коміт"
+git push origin main</pre>
+  <p><b>Мій план професійного зростання:</b></p>
+  <ul>
+    <li>закріпити основи HTML, CSS та JavaScript власними мініпроєктами;</li>
+    <li>вивчити Git і завести портфоліо на GitHub;</li>
+    <li>опанувати один фреймворк (наприклад, React);</li>
+    <li>практикувати англійську для читання документації;</li>
+    <li>шукати стажування та брати участь у хакатонах.</li>
+  </ul>
+  <p>Кожен маленький крок — це вже зростання 💖</p>
+</article>
+
+</main>
+
+<aside>
+  <div class="box">
+    <div id="avatar"></div>
+    <h3 style="text-align:center">Про авторку</h3>
+    <p>Анна Махніцька, студентка 1 курсу. Навчаюсь і будую своє майбутнє в IT, крок за кроком.</p>
+  </div>
+  <div class="box">
+    <h3>Зміст блогу</h3>
+    <ul>
+      <li><a href="#post1" style="color:inherit">HTML — скелет сайту</a></li>
+      <li><a href="#post2" style="color:inherit">CSS — стиль</a></li>
+      <li><a href="#post3" style="color:inherit">JavaScript — життя</a></li>
+      <li><a href="#post4" style="color:inherit">Git і мій план</a></li>
+    </ul>
+  </div>
+  <div class="box" style="text-align:center">
+    <h3>Налаштування</h3>
+    <button class="btn" type="button" id="rainBtn">🌸 Квіти: увімк/вимк</button>
+  </div>
+</aside>
+</div>
+
+<footer class="box">
+  <div class="row-sprites" id="ftr-sprites"></div>
+  <p> Анна Махніцька · «Моє професійне зростання»</p>
+</footer>
+
+</div>
+
+<script>
+const PAL={P:'#ff9ecb',Y:'#ffe27a',G:'#7fd9a0',H:'#ff5f9b',D:'#7a4b8c',W:'#fff0f7',B:'#a6d8ff',L:'#d9c2ff',O:'#ffb88a'};
+const SPR={
+  flower:["...PPP...",".PPPPPPP.","PPPPYPPPP",".PPPPPPP.","...PPP...","....G....","..GG.GG..","....G....","....G...."],
+  sakura:["..P.P..",".PPPPP.","PPPYPPP",".PPPPP.","..P.P.."],
+  heart:[".HH.HH.","HHHHHHH","HHHHHHH",".HHHHH.","..HHH..","...H..."],
+  star:["...Y...","...Y...","YYYYYYY",".YYYYY.","..YYY..",".YY.YY.","YY...YY"],
+  tulip:["P.P.P",".PPP.",".PPP.","..G..","GGGGG","..G.."],
+  comp:["DDDDDDDDDDDD","DWWWWWWWWWWD","DWWPWWWWPWWD","DWWPWWWWPWWD","DWWWWWWWWWWD","DWPWWWWWWPWD","DWWPPPPPPWWD","DWWWWWWWWWWD","DDDDDDDDDDDD","....DDDD....","..DDDDDDDD.."],
+  code:["DDDDDDDDDDDD","DWWWWWWWWWWD","DWLWWWWWWWWD","DWWLWWPPPWWD","DWLWWWWWWWWD","DWWWWWWWWWWD","DDDDDDDDDDDD"],
+  girl:["...DDDDDD...","..DDDDDDDD..",".DDDOOOOODD.",".DDOODOODOD.",".DDOOOOOOOD.","..DOOHHOOD..","...OOOOOO...","..PPPPPPPP..",".PPPPPPPPPP.",".PP.PPPP.PP."],
+};
+function url(name,s){
+  const g=SPR[name],h=g.length,w=g[0].length;let r='';
+  g.forEach((row,y)=>[...row].forEach((c,x)=>{if(PAL[c])r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${PAL[c]}"/>`}));
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges">${r}</svg>`;
+  return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg);
+}
+function put(id,list){
+  const el=document.getElementById(id);
+  list.forEach(([n,px],i)=>{
+    const im=document.createElement('img');
+    im.src=url(n,px);im.alt='';im.width=SPR[n][0].length*px;im.className='bob';
+    im.style.animationDelay=(i*0.2)+'s';el.appendChild(im);
+  });
+}
+put('hdr-sprites',[['flower',7],['sakura',8],['comp',9],['heart',8],['star',7],['sakura',8],['flower',7]]);
+put('ftr-sprites',[['tulip',8],['heart',7],['code',7],['heart',7],['tulip',8]]);
+put('avatar',[['girl',10]]);
+document.getElementById('avatar').style.textAlign='center';
+
+let rain=true;
+const falling=['sakura','heart','star','tulip','flower'];
+function spawn(){
+  if(!rain||document.hidden)return;
+  const n=falling[Math.floor(Math.random()*falling.length)];
+  const im=document.createElement('img');
+  im.src=url(n,1);im.className='fall';
+  const size=[5,6,7][Math.floor(Math.random()*3)]*SPR[n][0].length*(Math.random()<.5?1:1.4);
+  im.style.width=size+'px';
+  im.style.left=Math.random()*100+'vw';
+  im.style.animationDuration=(7+Math.random()*7)+'s';
+  document.body.appendChild(im);
+  setTimeout(()=>im.remove(),15000);
+}
+setInterval(spawn,900);
+document.getElementById('rainBtn').onclick=()=>{rain=!rain;};
+
+/* ---- зміна теми ---- */
+const toggle=()=>document.body.classList.toggle('lav');
+document.getElementById('themeBtn').onclick=toggle;
+document.getElementById('themeBtn2').onclick=toggle;
+
+/* ---- демо з JavaScript ---- */
+let hugs=0;
+const msgs=['Дякуююю','Баги тікають 🐛','Ти найкраща!'];
+document.getElementById('hug').onclick=()=>{
+  hugs++;
+  document.getElementById('hugOut').textContent='Обіймів: '+hugs+' — '+msgs[hugs%msgs.length];
+};
+</script>
+</body>
+</html>
